@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mission Ordinateur</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#e8f0ff;
+margin:0;
+}
+
+#game{
+padding:40px;
+}
+
+button{
+padding:15px 25px;
+font-size:20px;
+margin:10px;
+cursor:pointer;
+}
+
+.box{
+width:120px;
+height:120px;
+margin:20px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:50px;
+background:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+#drag{
+width:80px;
+height:80px;
+background:red;
+margin:auto;
+border-radius:10px;
+cursor:grab;
+}
+
+#drop{
+width:150px;
+height:150px;
+border:3px dashed black;
+margin:20px auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<h1>🎮 Mission Ordinateur</h1>
+
+<div id="menu">
+<p>Apprends à utiliser la souris et le clavier</p>
+<button onclick="startGame()">Commencer</button>
+</div>
+
+<div id="level"></div>
+<p id="message"></p>
+<p>Score : <span id="score">0</span></p>
+
+</div>
+
+<script>
+
+let level=0
+let score=0
+
+function startGame(){
+level=1
+nextLevel()
+}
+
+function nextLevel(){
+
+document.getElementById("message").innerText=""
+
+if(level==1){
+
+document.getElementById("level").innerHTML=
+"<h2>Niveau 1 : Clique sur l'étoile</h2>"+
+"<div class='box' onclick='win()'>⭐</div>"
+
+}
+
+if(level==2){
+
+document.getElementById("level").innerHTML=
+"<h2>Niveau 2 : Double clic sur le coffre</h2>"+
+"<div class='box' ondblclick='win()'>📦</div>"
+
+}
+
+if(level==3){
+
+document.getElementById("level").innerHTML=
+"<h2>Niveau 3 : Clic droit sur la pierre</h2>"+
+"<div class='box' oncontextmenu='rightClick(event)'>🪨</div>"
+
+}
+
+if(level==4){
+
+document.getElementById("level").innerHTML=
+"<h2>Niveau 4 : Appuie sur ESPACE</h2>"+
+"<p>Utilise la barre espace</p>"
+
+}
+
+if(level==5){
+
+document.getElementById("level").innerHTML=
+"<h2>Niveau 5 : Glisse le carré</h2>"+
+"<div id='drag' draggable='true'></div>"+
+"<div id='drop'></div>"
+
+setTimeout(setDrag,100)
+
+}
+
+if(level==6){
+
+document.getElementById("level").innerHTML=
+"<h2>🏆 Mission réussie !</h2>"+
+"<p>Bravo tu sais utiliser l'ordinateur !</p>"+
+"<button onclick='restart()'>Rejouer</button>"
+
+}
+
+}
+
+function win(){
+score++
+document.getElementById("score").innerText=score
+level++
+nextLevel()
+}
+
+function rightClick(e){
+e.preventDefault()
+win()
+}
+
+document.addEventListener("keydown",function(e){
+
+if(level==4 && e.code==="Space"){
+win()
+}
+
+})
+
+function setDrag(){
+
+let drag=document.getElementById("drag")
+let drop=document.getElementById("drop")
+
+drag.addEventListener("dragstart",function(e){
+e.dataTransfer.setData("text","drag")
+})
+
+drop.addEventListener("dragover",function(e){
+e.preventDefault()
+})
+
+drop.addEventListener("drop",function(e){
+e.preventDefault()
+win()
+})
+
+}
+
+function restart(){
+score=0
+level=1
+document.getElementById("score").innerText=0
+nextLevel()
+}
+
+</script>
+
+</body>
+</html>
